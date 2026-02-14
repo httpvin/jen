@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>End</title>
+     <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 1366px;
+            height: 768px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: url('assets/images/background6.png') center/contain no-repeat;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1366px) {
+            .main-container {
+                width: 100vw;
+                height: calc(100vw * 768 / 1366);
+            }
+        }
+
+        /* END BUTTON */
+        #endButton {
+            background: url('assets/images/end.png') no-repeat center;
+            background-size: contain;
+            width: 1220px;
+            height: auto;
+            aspect-ratio: 400 / 130;
+            border: none;
+            cursor: pointer;
+            image-rendering: pixelated;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            transition: all 0.1s;
+        }
+
+        /* GLITCH BIASA (CEPAT) */
+        @keyframes glitchCepat {
+            0% { transform: translate(-50%, -50%) scale(1); filter: hue-rotate(0deg); opacity: 1; }
+            10% { transform: translate(-50%, -50%) scale(1.1) skew(10deg); filter: hue-rotate(90deg) brightness(2); opacity: 0.8; }
+            20% { transform: translate(-50%, -50%) scale(0.9) skew(-10deg); filter: hue-rotate(180deg) brightness(0.5); opacity: 0.6; }
+            30% { transform: translate(-50%, -50%) scale(1.2) skew(15deg); filter: hue-rotate(270deg) brightness(2.5); opacity: 0.4; }
+            40% { transform: translate(-50%, -50%) scale(0.8) skew(-15deg); filter: hue-rotate(360deg) brightness(0.3); opacity: 0.2; }
+            50% { transform: translate(-50%, -50%) scale(1.3) skew(20deg); filter: hue-rotate(180deg) brightness(3); opacity: 0.1; }
+            60% { transform: translate(-50%, -50%) scale(0) rotate(180deg); filter: hue-rotate(720deg) brightness(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(0) rotate(360deg); filter: hue-rotate(720deg) brightness(0); opacity: 0; }
+        }
+
+        .glitch-active {
+            animation: glitchCepat 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            pointer-events: none;
+        }
+
+        /* SCREEN SHAKE */
+        @keyframes shakeCepat {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-5px, -5px); }
+            40% { transform: translate(5px, 5px); }
+            60% { transform: translate(-8px, 3px); }
+            80% { transform: translate(8px, -3px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .shake-active {
+            animation: shakeCepat 0.3s ease-out forwards;
+        }
+
+        /* GLITCH TEXT KECIL */
+        .glitch-text {
+            position: absolute;
+            color: #ff00ff;
+            font-family: monospace;
+            font-size: 20px;
+            text-shadow: 2px 2px #00ffff;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        @keyframes textGlitchCepat {
+            0% { opacity: 0; transform: translate(0, 0); }
+            20% { opacity: 1; transform: translate(-5px, -5px); }
+            40% { opacity: 1; transform: translate(5px, 5px); }
+            60% { opacity: 1; transform: translate(-8px, 3px); }
+            80% { opacity: 1; transform: translate(8px, -3px); }
+            100% { opacity: 0; transform: translate(0, 0); }
+        }
+
+        .text-glitch-active {
+            animation: textGlitchCepat 0.3s ease-out forwards;
+        }
+
+        /* ===== CREDIT SCROLL ===== */
+        .credit-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            color: white;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+
+        .credit-container {
+            position: absolute;
+            width: 100%;
+            animation: scrollCredit 12s linear forwards;
+            top: 100vh;
+        }
+
+        .credit-line {
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 5px 0;
+            text-shadow: 0 0 10px cyan;
+            opacity: 0;
+            animation: fadeInLine 0.5s ease-out forwards;
+        }
+
+        .credit-line.glitch-line {
+            color: #ff00ff;
+            text-shadow: 2px 2px #00ffff, -2px -2px #ff0000;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        @keyframes scrollCredit {
+            0% { top: 100vh; }
+            100% { top: -200vh; }
+        }
+
+        @keyframes fadeInLine {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TV MATI EFFECT */
+        @keyframes tvOff {
+            0% { 
+                transform: scale(1);
+                filter: brightness(1) contrast(1);
+                opacity: 1;
+            }
+            20% {
+                transform: scale(1.02);
+                filter: brightness(2) contrast(2) hue-rotate(90deg);
+            }
+            40% {
+                transform: scale(0.5);
+                filter: brightness(0.5) contrast(3) hue-rotate(180deg);
+            }
+            60% {
+                transform: scale(0.2);
+                filter: brightness(0.2) blur(5px);
+            }
+            80% {
+                transform: scale(0.1);
+                filter: brightness(0) blur(10px);
+            }
+            100% {
+                transform: scale(0);
+                filter: brightness(0) blur(20px);
+                opacity: 0;
+            }
+        }
+
+        .tv-off {
+            animation: tvOff 0.8s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+            pointer-events: none;
+        }
+
+        .credit-line:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+
+        .credit-line:nth-child(even) {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container" id="mainContainer">
+        <!-- END BUTTON -->
+        <button id="endButton"></button>
+
+        <!-- GLITCH TEXT KECIL -->
+        <div class="glitch-text" id="glitchText1">!</div>
+        <div class="glitch-text" id="glitchText2">X</div>
+        <div class="glitch-text" id="glitchText3">??</div>
+
+        <!-- CREDIT OVERLAY -->
+        <div class="credit-overlay" id="creditOverlay">
+            <div class="credit-container" id="creditContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // AUDIO CONTEXT
+        let audio = null;
+        let clickCount = 0;
+        let creditTriggered = false;
+
+        // KATA-KATA RANDOM BUAT CREDIT
+        const creditWords = [
+            "★", "SYSTEM", "ERROR", "GLITCH", "CORRUPTED", "??", "!!!",
+            "MATRIX", "OVERFLOW", "NULL", "UNDEFINED", "ZERO", "LOOP",
+            "INFINITY", "DREAM", "NIGHTMARE", "CODE", "BUG", "FIX",
+            "CRASH", "REBOOT", "DELETE", "FORMAT", "VIRUS", "MALWARE",
+            "GHOST", "SHADOW", "ECHO", "SIGNAL", "NOISE", "STATIC",
+            "PIXEL", "FRAME", "LAG", "FREEZE", "KERNEL", "PANIC",
+            "HELLO", "WORLD", "TEST", "SIGNAL", "WAVE", "PULSE",
+            "CLICK", "TAP", "SWIPE", "TOUCH", "PRESS", "HOLD",
+            "---", ">>>", "<<<", "|||", "///", "\\\\\\", "###",
+            "GOODBYE", "THE END", "GAME OVER", "CONTINUE?", "RESTART",
+            "01010101", "10101010", "11001100", "00110011",
+            "ABCD", "XYZ", "QWERTY", "ASDF", "ZXCV",
+            "RANDOM", "ACCESS", "MEMORY", "STACK", "HEAP",
+            "VOID", "STATIC", "DYNAMIC", "PUBLIC", "PRIVATE"
+        ];
+
+        // BUAT CREDIT TEXT RANDOM
+        function generateCreditText() {
+            const container = document.getElementById('creditContainer');
+            container.innerHTML = '';
+            
+            // Acak kata-kata
+            const shuffled = [...creditWords].sort(() => Math.random() - 0.5);
+            
+            // Pilih 30-40 kata random
+            const count = 30 + Math.floor(Math.random() * 20);
+            const selectedWords = shuffled.slice(0, count);
+            
+            // Tambahin beberapa kata glitch khusus
+            selectedWords.push("CLICK COUNT: 6/6", "SECRET UNLOCKED", "CREDIT SEQUENCE");
+            
+            // Acak lagi
+            selectedWords.sort(() => Math.random() - 0.5);
+            
+            // Buat element
+            selectedWords.forEach((word, index) => {
+                const line = document.createElement('div');
+                line.className = 'credit-line';
+                
+                // Beberapa baris jadi glitch line
+                if (Math.random() > 0.7) {
+                    line.classList.add('glitch-line');
+                }
+                
+                // Random ukuran font
+                const fontSize = 20 + Math.floor(Math.random() * 20);
+                line.style.fontSize = fontSize + 'px';
+                
+                // Random warna
+                const hue = Math.floor(Math.random() * 360);
+                line.style.color = `hsl(${hue}, 100%, 70%)`;
+                
+                // Random delay
+                const delay = Math.random() * 2;
+                line.style.animationDelay = delay + 's';
+                
+                line.textContent = word;
+                container.appendChild(line);
+            });
+        }
+
+        // FUNGSI TV MATI
+        function tvOffEffect() {
+            const mainContainer = document.getElementById('mainContainer');
+            const creditOverlay = document.getElementById('creditOverlay');
+            
+            // TV mati effect
+            mainContainer.classList.add('tv-off');
+            creditOverlay.style.display = 'block';
+            
+            // Suara TV mati
+            if (audio && audio.state === 'running') {
+                try {
+                    // Suara descending pitch (tv off)
+                    const osc = audio.createOscillator();
+                    const gain = audio.createGain();
+                    osc.connect(gain);
+                    gain.connect(audio.destination);
+                    
+                    osc.frequency.setValueAtTime(800, audio.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(20, audio.currentTime + 0.5);
+                    osc.type = 'sawtooth';
+                    
+                    gain.gain.setValueAtTime(0.2, audio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.5);
+                    
+                    osc.start();
+                    osc.stop(audio.currentTime + 0.5);
+                    
+                    // Noise
+                    const noiseBuffer = audio.createBuffer(1, audio.sampleRate * 0.3, audio.sampleRate);
+                    const noiseData = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < noiseBuffer.length; i++) {
+                        noiseData[i] = Math.random() * 2 - 1;
+                    }
+                    
+                    const noiseSource = audio.createBufferSource();
+                    noiseSource.buffer = noiseBuffer;
+                    const noiseGain = audio.createGain();
+                    noiseGain.gain.setValueAtTime(0.1, audio.currentTime);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.3);
+                    noiseSource.connect(noiseGain);
+                    noiseGain.connect(audio.destination);
+                    noiseSource.start();
+                    
+                } catch(e) {}
+            }
+            
+            // Setelah TV mati, redirect ke index.html
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // FUNGSI CREDIT SEQUENCE
+        function startCreditSequence() {
+            if (creditTriggered) return;
+            creditTriggered = true;
+            
+            const creditOverlay = document.getElementById('creditOverlay');
+            
+            // Generate credit text
+            generateCreditText();
+            
+            // Tampilkan credit
+            creditOverlay.style.display = 'block';
+            
+            // Suara glitch panjang untuk credit
+            if (audio && audio.state === 'running') {
+                try {
+                    // Background noise
+                    const noiseBuffer = audio.createBuffer(1, audio.sampleRate * 3, audio.sampleRate);
+                    const noiseData = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < noiseBuffer.length; i++) {
+                        noiseData[i] = (Math.random() * 2 - 1) * 0.1;
+                    }
+                    
+                    const noiseSource = audio.createBufferSource();
+                    noiseSource.buffer = noiseBuffer;
+                    noiseSource.loop = true;
+                    
+                    const noiseGain = audio.createGain();
+                    noiseGain.gain.setValueAtTime(0.1, audio.currentTime);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 3);
+                    
+                    noiseSource.connect(noiseGain);
+                    noiseGain.connect(audio.destination);
+                    noiseSource.start();
+                    noiseSource.stop(audio.currentTime + 12);
+                    
+                } catch(e) {}
+            }
+            
+            // Setelah credit selesai, TV mati
+            setTimeout(() => {
+                tvOffEffect();
+            }, 12000); // 12 detik credit scroll
+        }
+
+        // FUNGSI GLITCH BIASA
+        function triggerGlitch() {
+            const endButton = document.getElementById('endButton');
+            const mainContainer = document.getElementById('mainContainer');
+            const glitchTexts = document.querySelectorAll('.glitch-text');
+            
+            endButton.disabled = true;
+            
+            glitchTexts.forEach((text) => {
+                text.style.left = Math.random() * 100 + '%';
+                text.style.top = Math.random() * 100 + '%';
+                text.style.fontSize = (15 + Math.random() * 20) + 'px';
+                text.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                text.classList.add('text-glitch-active');
+            });
+
+            endButton.classList.add('glitch-active');
+            mainContainer.classList.add('shake-active');
+            
+            if (audio && audio.state === 'running') {
+                try {
+                    const noiseBuffer = audio.createBuffer(1, audio.sampleRate * 0.1, audio.sampleRate);
+                    const noiseData = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < noiseBuffer.length; i++) {
+                        noiseData[i] = Math.random() * 2 - 1;
+                    }
+                    
+                    const noiseSource = audio.createBufferSource();
+                    noiseSource.buffer = noiseBuffer;
+                    
+                    const noiseGain = audio.createGain();
+                    noiseGain.gain.setValueAtTime(0.15, audio.currentTime);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.1);
+                    
+                    noiseSource.connect(noiseGain);
+                    noiseGain.connect(audio.destination);
+                    noiseSource.start();
+                    
+                    const osc = audio.createOscillator();
+                    const oscGain = audio.createGain();
+                    osc.connect(oscGain);
+                    oscGain.connect(audio.destination);
+                    
+                    osc.frequency.setValueAtTime(1000, audio.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(100, audio.currentTime + 0.15);
+                    osc.type = 'sawtooth';
+                    
+                    oscGain.gain.setValueAtTime(0.1, audio.currentTime);
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.15);
+                    
+                    osc.start();
+                    osc.stop(audio.currentTime + 0.15);
+                    
+                } catch(e) {}
+            }
+
+            setTimeout(() => {
+                endButton.classList.remove('glitch-active');
+                mainContainer.classList.remove('shake-active');
+                glitchTexts.forEach(text => {
+                    text.classList.remove('text-glitch-active');
+                });
+                endButton.disabled = false;
+            }, 300);
+        }
+
+        // SETUP END BUTTON
+        document.getElementById('endButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            initAudio();
+            
+            if (creditTriggered) return;
+            
+            clickCount++;
+            
+            if (clickCount >= 6) {
+                // Trigger credit sequence
+                startCreditSequence();
+            } else {
+                // Trigger glitch biasa
+                triggerGlitch();
+            }
+        });
+
+        // INIT AUDIO
+        function initAudio() {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audio.state === 'suspended') {
+                audio.resume();
+            }
+        }
+
+        document.body.addEventListener('click', function initOnce() {
+            initAudio();
+            document.body.removeEventListener('click', initOnce);
+        }, { once: true });
+
+        // Prevent zoom
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>

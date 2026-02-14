@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>From Jen ❤️‍🩹</title>
+     <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 1366px;
+            height: 768px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: url('assets/images/background5.png') center/contain no-repeat;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1366px) {
+            .main-container {
+                width: 100vw;
+                height: calc(100vw * 768 / 1366);
+            }
+        }
+
+        /* ELEMEN HIASAN */
+        .elemen {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            image-rendering: pixelated;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        @keyframes popLembut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .elemen.muncul {
+            animation: popLembut 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* ===== POSISI ELEMEN - DESKTOP (ASLI) ===== */
+        #e41 { 
+            left: 43.2%; 
+            top: 58.1%; 
+            width: 1231px; 
+        }
+        
+        #e42 { 
+            left: 47.4%; 
+            top: 52.4%; 
+            width: 1290px; 
+        }
+        
+        #e43 { 
+            left: 6.0%; 
+            top: 13.1%; 
+            width: 1201px; 
+        }
+
+        /* NEXT ABU BUTTON - DESKTOP */
+        #nextButton {
+            background: url('assets/images/nextabu.png') no-repeat center;
+            background-size: contain;
+            width: 1791px;
+            height: auto;
+            aspect-ratio: 400 / 130;
+            border: none;
+            cursor: pointer;
+            image-rendering: pixelated;
+            position: absolute;
+            left: 50%;
+            top: 51.3%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            transition: transform 0.1s;
+        }
+
+        #nextButton:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        /* ===== MEDIA QUERY KHUSUS MOBILE ===== */
+        @media (max-width: 768px) {
+            /* 41 - MOBILE */
+            #e41 {
+                left: 42.2%;
+                top: 66.5%;
+                width: 480px;
+            }
+
+            /* 42 - MOBILE */
+            #e42 {
+                left: 47.4%;
+                top: 52.4%;
+                width: 508px;
+            }
+
+            /* 43 - MOBILE */
+            #e43 {
+                left: 3.1%;
+                top: 13.1%;
+                width: 384px;
+            }
+
+            /* NEXT ABU BUTTON - MOBILE */
+            #nextButton {
+                left: 50.0%;
+                top: 51.3%;
+                width: 715px;
+            }
+        }
+
+        /* Media query untuk layar sangat kecil */
+        @media (max-width: 480px) {
+            /* 41 - MOBILE KECIL */
+            #e41 {
+                left: 42.2%;
+                top: 66.5%;
+                width: 480px;
+            }
+
+            /* 42 - MOBILE KECIL */
+            #e42 {
+                left: 47.4%;
+                top: 52.4%;
+                width: 508px;
+            }
+
+            /* 43 - MOBILE KECIL */
+            #e43 {
+                left: 3.1%;
+                top: 13.1%;
+                width: 384px;
+            }
+
+            /* NEXT ABU BUTTON - MOBILE KECIL */
+            #nextButton {
+                left: 50.0%;
+                top: 51.3%;
+                width: 715px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- ELEMEN HIASAN 41-43 -->
+        <img src="assets/images/41.png" id="e41" class="elemen" alt="41">
+        <img src="assets/images/42.png" id="e42" class="elemen" alt="42">
+        <img src="assets/images/43.png" id="e43" class="elemen" alt="43">
+
+        <!-- NEXT ABU BUTTON -->
+        <button id="nextButton"></button>
+    </div>
+
+    <script>
+        // AUDIO
+        let audio = null;
+
+        function initAudio() {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audio.state === 'suspended') {
+                audio.resume();
+            }
+        }
+
+        // FUNGSI MUNCULIN ELEMEN
+        async function munculinElemen() {
+            const elemens = [
+                document.getElementById('e41'),
+                document.getElementById('e42'),
+                document.getElementById('e43')
+            ];
+
+            elemens.forEach(e => {
+                e.classList.remove('muncul');
+                e.style.opacity = '0';
+            });
+
+            for (let i = 0; i < elemens.length; i++) {
+                await new Promise(r => setTimeout(r, 300));
+                elemens[i].classList.add('muncul');
+                
+                if (audio && audio.state === 'running') {
+                    try {
+                        const osc = audio.createOscillator();
+                        const gain = audio.createGain();
+                        osc.connect(gain);
+                        gain.connect(audio.destination);
+                        osc.frequency.value = 500 + (i * 40);
+                        osc.type = 'sine';
+                        gain.gain.setValueAtTime(0.04, audio.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.1);
+                        osc.start();
+                        osc.stop(audio.currentTime + 0.1);
+                    } catch(e) {}
+                }
+            }
+        }
+
+        // NEXT BUTTON - KE END.HTML
+        document.getElementById('nextButton').addEventListener('click', function() {
+            window.location.href = 'end.html';
+        });
+
+        // Jalankan animasi
+        window.addEventListener('load', function() {
+            initAudio();
+            setTimeout(munculinElemen, 400);
+        });
+
+        // Prevent zoom
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>

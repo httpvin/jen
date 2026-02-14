@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.card {
+    max-width: 850px;
+    width: 100%;
+    padding: 25px 20px;  /* PADDING DIKURANGIN biar konten lebih gede */
+    
+    background-image: url('assets/images/background.png');
+    
+    /* FIX BACKGROUND - JADI TIDAK ZOOM */
+    background-size: 100% 100%;     /* maksain gambar pas di card */
+    /* atau pake contain biar gak kepotong: */
+    /* background-size: contain; */
+    /* background-repeat: no-repeat; */
+    /* background-position: center; */
+    
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.4);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* Tinggi menyesuaikan konten */
+    min-height: 500px;
+}
+
+/* ========== FONT VT323.PNG - DIPERBESAR MAKSIMAL ========== */
+.valentine-text {
+    width: 100%;         /* FULL lebar card */
+    max-width: 800px;    /* biar gak overflow */
+    height: auto;
+    margin-bottom: 25px;
+    image-rendering: pixelated;
+    
+    /* Biar keliatan jelas */
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+/* ========== TOMBOL START - UKURAN IDEAL ========== */
+.start-button {
+    width: 30%;         /* 30% dari lebar card */
+    max-width: 180px;   /* gak terlalu besar */
+    min-width: 140px;
+    height: auto;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    image-rendering: pixelated;
+    
+    /* Border tipis biar keliatan */
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    background: transparent;
+}
+
+.start-button:hover {
+    transform: scale(1.03);
+    border-color: #ff99cc;
+    filter: drop-shadow(0 0 5px #ff69b4);
+}
+
+/* ========== SURPRISE ========== */
+.hidden {
+    display: none;
+}
+
+#surprise {
+    margin-top: 30px;
+    padding: 20px 25px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #ff99cc;
+    color: white;
+    font-family: 'VT323', monospace;
+    font-size: 1.8rem;
+    text-shadow: 0 0 8px #ff69b4;
+    letter-spacing: 3px;
+    width: 100%;
+}
+
+/* ========== EFEK SCANLINE (HALUS) ========== */
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        rgba(0, 0, 0, 0.05) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+    .card {
+        padding: 20px 15px;
+        min-height: auto;
+        
+        /* Di HP, contain biar full kebaca */
+        background-size: contain;
+        background-color: black; /* fallback */
+    }
+    
+    .valentine-text {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .start-button {
+        width: 45%;
+        max-width: 160px;
+    }
+    
+    #surprise {
+        font-size: 1.5rem;
+        padding: 15px;
+    }
+}

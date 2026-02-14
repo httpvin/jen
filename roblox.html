@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roblox 📷</title>
+     <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 1366px;
+            height: 768px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: url('assets/images/background4.png') center/contain no-repeat;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1366px) {
+            .main-container {
+                width: 100vw;
+                height: calc(100vw * 768 / 1366);
+            }
+        }
+
+        /* ELEMEN HIASAN */
+        .elemen {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            image-rendering: pixelated;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        @keyframes popLembut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .elemen.muncul {
+            animation: popLembut 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* ===== POSISI ELEMEN - DESKTOP (ASLI) ===== */
+        /* LOBBY WAITS (31.png) */
+        #e31 {
+            left: 48.9%;
+            top: 52.8%;
+            width: 1083.0px;
+        }
+
+        /* LOBBY WAITS kedua (32.png) */
+        #e32 {
+            left: 49.2%;
+            top: 48.2%;
+            width: 994.0px;
+        }
+
+        /* OBLOX TIME (33.png) */
+        #e33 {
+            left: 47.8%;
+            top: 48.7%;
+            width: 1118.3px;
+        }
+
+        /* KEYWORDS (34.png) */
+        #e34 {
+            left: 50%;
+            top: 50.7%;
+            width: 1083.0px;
+        }
+
+        /* LOBBOX TIME (35.png) */
+        #e35 {
+            left: 49.1%;
+            top: 44.9%;
+            width: 1100.0px;
+        }
+
+        /* NEXT UNGU BUTTON */
+        #nextButton {
+            background: url('assets/images/nextungu.png') no-repeat center;
+            background-size: contain;
+            width: 1614.0px;
+            height: auto;
+            aspect-ratio: 400 / 130;
+            border: none;
+            cursor: pointer;
+            image-rendering: pixelated;
+            position: absolute;
+            left: 52.0%;
+            top: 47.4%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            transition: transform 0.1s;
+        }
+
+        #nextButton:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        /* ===== MEDIA QUERY KHUSUS MOBILE ===== */
+        @media (max-width: 768px) {
+            /* 31 - MOBILE */
+            #e31 {
+                left: 48.9%;
+                top: 55.2%;
+                width: 384px;
+            }
+
+            /* 32 - MOBILE */
+            #e32 {
+                left: 50.3%;
+                top: 52.5%;
+                width: 404px;
+            }
+
+            /* 33 - MOBILE */
+            #e33 {
+                left: 47.8%;
+                top: 50.3%;
+                width: 436px;
+            }
+
+            /* 34 - MOBILE */
+            #e34 {
+                left: 50.8%;
+                top: 49.2%;
+                width: 410px;
+            }
+
+            /* 35 - MOBILE */
+            #e35 {
+                left: 50.0%;
+                top: 51.1%;
+                width: 363px;
+            }
+
+            /* NEXT UNGU BUTTON - MOBILE */
+            #nextButton {
+                left: 52.0%;
+                top: 46.7%;
+                width: 616px;
+            }
+        }
+
+        /* Media query untuk layar sangat kecil */
+        @media (max-width: 480px) {
+            /* 31 - MOBILE KECIL */
+            #e31 {
+                left: 48.9%;
+                top: 55.2%;
+                width: 384px;
+            }
+
+            /* 32 - MOBILE KECIL */
+            #e32 {
+                left: 50.3%;
+                top: 52.5%;
+                width: 404px;
+            }
+
+            /* 33 - MOBILE KECIL */
+            #e33 {
+                left: 47.8%;
+                top: 50.3%;
+                width: 436px;
+            }
+
+            /* 34 - MOBILE KECIL */
+            #e34 {
+                left: 50.8%;
+                top: 49.2%;
+                width: 410px;
+            }
+
+            /* 35 - MOBILE KECIL */
+            #e35 {
+                left: 50.0%;
+                top: 51.1%;
+                width: 363px;
+            }
+
+            /* NEXT UNGU BUTTON - MOBILE KECIL */
+            #nextButton {
+                left: 52.0%;
+                top: 46.7%;
+                width: 616px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- ELEMEN HIASAN 31-35 -->
+        <img src="assets/images/31.png" id="e31" class="elemen" alt="31">
+        <img src="assets/images/32.png" id="e32" class="elemen" alt="32">
+        <img src="assets/images/33.png" id="e33" class="elemen" alt="33">
+        <img src="assets/images/34.png" id="e34" class="elemen" alt="34">
+        <img src="assets/images/35.png" id="e35" class="elemen" alt="35">
+
+        <!-- NEXT UNGU BUTTON -->
+        <button id="nextButton"></button>
+    </div>
+
+    <script>
+        // AUDIO
+        let audio = null;
+
+        function initAudio() {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audio.state === 'suspended') {
+                audio.resume();
+            }
+        }
+
+        // FUNGSI MUNCULIN ELEMEN
+        async function munculinElemen() {
+            const elemens = [
+                document.getElementById('e31'),
+                document.getElementById('e32'),
+                document.getElementById('e33'),
+                document.getElementById('e34'),
+                document.getElementById('e35')
+            ];
+
+            elemens.forEach(e => {
+                e.classList.remove('muncul');
+                e.style.opacity = '0';
+            });
+
+            for (let i = 0; i < elemens.length; i++) {
+                await new Promise(r => setTimeout(r, 300));
+                elemens[i].classList.add('muncul');
+                
+                if (audio && audio.state === 'running') {
+                    try {
+                        const osc = audio.createOscillator();
+                        const gain = audio.createGain();
+                        osc.connect(gain);
+                        gain.connect(audio.destination);
+                        osc.frequency.value = 500 + (i * 40);
+                        osc.type = 'sine';
+                        gain.gain.setValueAtTime(0.04, audio.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.1);
+                        osc.start();
+                        osc.stop(audio.currentTime + 0.1);
+                    } catch(e) {}
+                }
+            }
+        }
+
+        // NEXT BUTTON - KE SURAT.HTML
+        document.getElementById('nextButton').addEventListener('click', function() {
+            window.location.href = 'surat.html';
+        });
+
+        // JALANKAN ANIMASI
+        window.addEventListener('load', function() {
+            initAudio();
+            setTimeout(munculinElemen, 400);
+        });
+
+        // PREVENT ZOOM
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>

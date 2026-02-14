@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Let's Celebrate! 🎉</title>
+     <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'VT323', monospace;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 1366px;
+            height: 768px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: url('assets/images/background2.png') center/contain no-repeat;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1366px) {
+            .main-container {
+                width: 100vw;
+                height: calc(100vw * 768 / 1366);
+            }
+        }
+
+        /* ===== NILAI DEFAULT UNTUK DESKTOP (UKURAN ASLI) ===== */
+        :root {
+            /* LETS BUTTON */
+            --lets-x: 50.0%;
+            --lets-y: 54.2%;
+            --lets-w: 1553.0px;  /* UKURAN DESKTOP */
+            
+            /* R IMAGE */
+            --r-x: 50.0%;
+            --r-y: 50.0%;
+            --r-w: 1061.2px;  /* UKURAN DESKTOP */
+            
+            /* TEXT 1 (EADY FOR) */
+            --text1-x: 53.0%;
+            --text1-y: 34.3%;
+            --text1-scale: 1.0;  /* UKURAN DESKTOP */
+            
+            /* TEXT 2 (OUR CLICK?) */
+            --text2-x: 54.2%;
+            --text2-y: 47.1%;
+            --text2-scale: 1.0;  /* UKURAN DESKTOP */
+            
+            /* BLACK TEXT */
+            --black-x: 45.0%;
+            --black-y: 63.0%;
+            --black-size: 13.4px;  /* UKURAN DESKTOP */
+            
+            /* HIASAN 11 */
+            --h11-x: 50.7%;
+            --h11-y: 51.9%;
+            --h11-w: 1041.0px;  /* UKURAN DESKTOP */
+            
+            /* HIASAN 12 */
+            --h12-x: 49.0%;
+            --h12-y: 47.8%;
+            --h12-w: 1041.0px;  /* UKURAN DESKTOP */
+            
+            /* HIASAN 13 */
+            --h13-x: 46.1%;
+            --h13-y: 53.0%;
+            --h13-w: 995.0px;  /* UKURAN DESKTOP */
+            
+            /* HIASAN 14 */
+            --h14-x: 48.4%;
+            --h14-y: 46.7%;
+            --h14-w: 1087.0px;  /* UKURAN DESKTOP */
+            
+            /* HIASAN 15 */
+            --h15-x: 47.2%;
+            --h15-y: 50.1%;
+            --h15-w: 1133.0px;  /* UKURAN DESKTOP */
+            
+            /* HIASAN 16 */
+            --h16-x: 47.8%;
+            --h16-y: 44.9%;
+            --h16-w: 1133.0px;  /* UKURAN DESKTOP */
+        }
+
+        /* ===== NILAI KHUSUS MOBILE (HASIL ADJUST ANDA) ===== */
+        @media (max-width: 768px) {
+            :root {
+                /* LETS BUTTON */
+                --lets-x: 50.0%;
+                --lets-y: 54.2%;
+                --lets-w: 624px;
+                
+                /* R IMAGE */
+                --r-x: 50.0%;
+                --r-y: 53.50%;
+                --r-w: 426px;
+                
+                /* TEXT 1 (EADY FOR) */
+                --text1-x: 53.0%;
+                --text1-y: 34.3%;
+                --text1-scale: 0.35;
+                
+                /* TEXT 2 (OUR CLICK?) */
+                --text2-x: 54.2%;
+                --text2-y: 47.1%;
+                --text2-scale: 0.35;
+                
+                /* BLACK TEXT */
+                --black-x: 45.0%;
+                --black-y: 63.0%;
+                --black-size: 4.40px;
+                
+                /* HIASAN 11 */
+                --h11-x: 50.7%;
+                --h11-y: 55.00%;
+                --h11-w: 413px;
+                
+                /* HIASAN 12 */
+                --h12-x: 50.90%;
+                --h12-y: 47.8%;
+                --h12-w: 413px;
+                
+                /* HIASAN 13 */
+                --h13-x: 47.90%;
+                --h13-y: 53.0%;
+                --h13-w: 413px;
+                
+                /* HIASAN 14 */
+                --h14-x: 48.4%;
+                --h14-y: 46.7%;
+                --h14-w: 419px;
+                
+                /* HIASAN 15 */
+                --h15-x: 43.90%;
+                --h15-y: 50.1%;
+                --h15-w: 451px;
+                
+                /* HIASAN 16 */
+                --h16-x: 47.8%;
+                --h16-y: 44.9%;
+                --h16-w: 438px;
+            }
+        }
+
+        /* LETS BUTTON */
+        #letsButton {
+            background: url('assets/images/lets.png') no-repeat center;
+            background-size: contain;
+            width: var(--lets-w);
+            height: auto;
+            aspect-ratio: 400 / 130;
+            border: none;
+            cursor: pointer;
+            image-rendering: pixelated;
+            position: absolute;
+            left: var(--lets-x);
+            top: var(--lets-y);
+            transform: translate(-50%, -50%);
+            z-index: 40;
+            transition: transform 0.1s;
+        }
+
+        #letsButton:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        /* R.PNG */
+        #rImage {
+            position: absolute;
+            left: var(--r-x);
+            top: var(--r-y);
+            transform: translate(-50%, -50%);
+            width: var(--r-w);
+            height: auto;
+            aspect-ratio: auto;
+            image-rendering: pixelated;
+            z-index: 30;
+            pointer-events: none;
+        }
+
+        /* TEKS EADY FOR - OREN */
+        #textContainer1 {
+            position: absolute;
+            left: var(--text1-x);
+            top: var(--text1-y);
+            transform: translate(-50%, -50%) scale(var(--text1-scale));
+            text-align: center;
+            width: max-content;
+            max-width: 90%;
+            z-index: 35;
+            pointer-events: none;
+            display: block;
+            white-space: nowrap;
+            transform-origin: center;
+        }
+
+        #textContainer1 .text-line {
+            font-size: 103.3px;
+            line-height: 1;
+            letter-spacing: -20.0px;
+            font-family: 'VT323', monospace;
+            color: #FF4F00;
+            text-shadow: none;
+            margin: 0;
+            padding: 0;
+            font-weight: 300;
+            display: block;
+            white-space: nowrap;
+            transform: scaleX(0.92);
+            transform-origin: center;
+        }
+
+        /* TEKS OUR CLICK? - OREN */
+        #textContainer2 {
+            position: absolute;
+            left: var(--text2-x);
+            top: var(--text2-y);
+            transform: translate(-50%, -50%) scale(var(--text2-scale));
+            text-align: center;
+            width: max-content;
+            max-width: 90%;
+            z-index: 35;
+            pointer-events: none;
+            display: block;
+            white-space: nowrap;
+            transform-origin: center;
+        }
+
+        #textContainer2 .text-line {
+            font-size: 103.3px;
+            line-height: 1;
+            letter-spacing: -20.0px;
+            font-family: 'VT323', monospace;
+            color: #FF4F00;
+            text-shadow: none;
+            margin: 0;
+            padding: 0;
+            font-weight: 300;
+            display: block;
+            white-space: nowrap;
+            transform: scaleX(0.92);
+            transform-origin: center;
+        }
+
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            transition: opacity 0.05s;
+        }
+
+        .letter.visible {
+            opacity: 1;
+        }
+
+        /* TEKS HITAM - TENGAH */
+        #blackText {
+            position: absolute;
+            left: var(--black-x);
+            top: var(--black-y);
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1100px;
+            z-index: 50;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .black-text-content {
+            font-family: 'Andale Mono', 'Andale', 'WorldType', 'Courier New', monospace;
+            font-size: var(--black-size);
+            font-weight: 460;
+            color: #000000;
+            line-height: 0.7;
+            letter-spacing: 0.5px;
+            text-shadow: none;
+            background: none;
+            padding: 0;
+            margin: 0;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            text-align: center;
+        }
+
+        .black-letter {
+            display: inline-block;
+            opacity: 0;
+            transition: opacity 0.05s;
+            font-family: 'Andale Mono', 'Andale', 'WorldType', 'Courier New', monospace;
+            font-size: var(--black-size);
+            font-weight: 460;
+            color: #000000;
+            letter-spacing: 0.5px;
+        }
+
+        .black-letter.visible {
+            opacity: 1;
+        }
+
+        /* ===== HIASAN 11.png - 16.png ===== */
+        .hiasan {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            image-rendering: pixelated;
+            opacity: 0;
+            z-index: 23;
+        }
+
+        @keyframes popLembut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .hiasan.muncul {
+            animation: popLembut 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* HIASAN 11 */
+        #hiasan11 {
+            left: var(--h11-x);
+            top: var(--h11-y);
+            width: var(--h11-w);
+        }
+
+        /* HIASAN 12 */
+        #hiasan12 {
+            left: var(--h12-x);
+            top: var(--h12-y);
+            width: var(--h12-w);
+        }
+
+        /* HIASAN 13 */
+        #hiasan13 {
+            left: var(--h13-x);
+            top: var(--h13-y);
+            width: var(--h13-w);
+        }
+
+        /* HIASAN 14 */
+        #hiasan14 {
+            left: var(--h14-x);
+            top: var(--h14-y);
+            width: var(--h14-w);
+        }
+
+        /* HIASAN 15 */
+        #hiasan15 {
+            left: var(--h15-x);
+            top: var(--h15-y);
+            width: var(--h15-w);
+        }
+
+        /* HIASAN 16 */
+        #hiasan16 {
+            left: var(--h16-x);
+            top: var(--h16-y);
+            width: var(--h16-w);
+        }
+
+        /* Tweak khusus mobile biar makin mirip */
+        @media (max-width: 768px) {
+            #textContainer1 .text-line,
+            #textContainer2 .text-line {
+                transform: scaleX(0.92) translateZ(0);
+                -webkit-font-smoothing: antialiased;
+            }
+            
+            .black-text-content {
+                line-height: 0.65;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- LETS BUTTON -->
+        <button id="letsButton"></button>
+        
+        <!-- R.PNG -->
+        <img id="rImage" src="assets/images/R.png" alt="READY FOR OUR CLICK?">
+
+        <!-- TEKS EADY FOR (OREN) -->
+        <div id="textContainer1">
+            <div class="text-line">
+                <span class="letter">E</span>
+                <span class="letter">A</span>
+                <span class="letter">D</span>
+                <span class="letter">Y</span>
+                <span class="letter"> </span>
+                <span class="letter">F</span>
+                <span class="letter">O</span>
+                <span class="letter">R</span>
+            </div>
+        </div>
+
+        <!-- TEKS OUR CLICK? (OREN) -->
+        <div id="textContainer2">
+            <div class="text-line">
+                <span class="letter">O</span>
+                <span class="letter">U</span>
+                <span class="letter">R</span>
+                <span class="letter"> </span>
+                <span class="letter">C</span>
+                <span class="letter">L</span>
+                <span class="letter">I</span>
+                <span class="letter">C</span>
+                <span class="letter">K</span>
+                <span class="letter">?</span>
+            </div>
+        </div>
+
+        <!-- TEKS HITAM - TENGAH -->
+        <div id="blackText">
+            <div class="black-text-content" id="blackTextContent">
+                So glad I dared to DM you first. Even gladder you hit me back.<br>
+                And the gladdest? That we're still talking. Consider this my<br>
+                digital high-five for all of it.
+            </div>
+        </div>
+
+        <!-- ===== HIASAN 11.png - 16.png ===== -->
+        <img src="assets/images/11.png" id="hiasan11" class="hiasan" alt="hiasan11">
+        <img src="assets/images/12.png" id="hiasan12" class="hiasan" alt="hiasan12">
+        <img src="assets/images/13.png" id="hiasan13" class="hiasan" alt="hiasan13">
+        <img src="assets/images/14.png" id="hiasan14" class="hiasan" alt="hiasan14">
+        <img src="assets/images/15.png" id="hiasan15" class="hiasan" alt="hiasan15">
+        <img src="assets/images/16.png" id="hiasan16" class="hiasan" alt="hiasan16">
+    </div>
+
+    <script>
+        // AUDIO
+        let audio = null;
+
+        function initAudio() {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audio.state === 'suspended') {
+                audio.resume();
+            }
+        }
+
+        function bunyiKetik() {
+            if (!audio || audio.state !== 'running') return;
+            try {
+                const osc = audio.createOscillator();
+                const gain = audio.createGain();
+                osc.connect(gain);
+                gain.connect(audio.destination);
+                osc.frequency.value = 700 + Math.random() * 400;
+                osc.type = 'square';
+                gain.gain.setValueAtTime(0.1, audio.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.05);
+                osc.start();
+                osc.stop(audio.currentTime + 0.05);
+            } catch(e) {}
+        }
+
+        // ANIMASI KETIK EADY FOR
+        async function animasiEadyFor() {
+            const huruf = document.querySelectorAll('#textContainer1 .letter');
+            huruf.forEach(h => h.classList.remove('visible'));
+            
+            for (let i = 0; i < huruf.length; i++) {
+                huruf[i].classList.add('visible');
+                bunyiKetik();
+                await new Promise(r => setTimeout(r, 100 + Math.random() * 50));
+            }
+        }
+
+        // ANIMASI KETIK OUR CLICK?
+        async function animasiOurClick() {
+            const huruf = document.querySelectorAll('#textContainer2 .letter');
+            huruf.forEach(h => h.classList.remove('visible'));
+            
+            for (let i = 0; i < huruf.length; i++) {
+                huruf[i].classList.add('visible');
+                bunyiKetik();
+                await new Promise(r => setTimeout(r, 100 + Math.random() * 50));
+            }
+        }
+
+        // FUNGSI UNTUK MEMECAH TEKS HITAM JADI HURUF PER HURUF
+        function pecahTeksHitam() {
+            const blackTextContent = document.getElementById('blackTextContent');
+            const text = blackTextContent.innerText;
+            let html = '';
+            
+            for (let i = 0; i < text.length; i++) {
+                if (text[i] === '\n') {
+                    html += '<br>';
+                } else {
+                    html += `<span class="black-letter">${text[i]}</span>`;
+                }
+            }
+            
+            blackTextContent.innerHTML = html;
+        }
+
+        // ANIMASI KETIK TEKS HITAM
+        async function animasiTeksHitam() {
+            const huruf = document.querySelectorAll('.black-letter');
+            huruf.forEach(h => h.classList.remove('visible'));
+            
+            for (let i = 0; i < huruf.length; i++) {
+                huruf[i].classList.add('visible');
+                if (huruf[i].innerHTML !== ' ' && huruf[i].innerHTML !== '' && huruf[i].innerHTML !== '<br>') {
+                    bunyiKetik();
+                }
+                await new Promise(r => setTimeout(r, 18 + Math.random() * 12));
+            }
+        }
+
+        // FUNGSI MUNCULIN HIASAN SATU PER SATU
+        async function munculinHiasan() {
+            const hiasans = [
+                document.getElementById('hiasan11'),
+                document.getElementById('hiasan12'),
+                document.getElementById('hiasan13'),
+                document.getElementById('hiasan14'),
+                document.getElementById('hiasan15'),
+                document.getElementById('hiasan16')
+            ];
+
+            hiasans.forEach(h => {
+                h.classList.remove('muncul');
+                h.style.opacity = '0';
+            });
+
+            for (let i = 0; i < hiasans.length; i++) {
+                await new Promise(r => setTimeout(r, 250));
+                hiasans[i].classList.add('muncul');
+                
+                if (audio && audio.state === 'running') {
+                    try {
+                        const osc = audio.createOscillator();
+                        const gain = audio.createGain();
+                        osc.connect(gain);
+                        gain.connect(audio.destination);
+                        osc.frequency.value = 500 + (i * 40);
+                        osc.type = 'sine';
+                        gain.gain.setValueAtTime(0.04, audio.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.1);
+                        osc.start();
+                        osc.stop(audio.currentTime + 0.1);
+                    } catch(e) {}
+                }
+            }
+        }
+
+        // JALANKAN SEMUA ANIMASI
+        window.addEventListener('load', function() {
+            initAudio();
+            pecahTeksHitam();
+            
+            // Jalankan animasi
+            setTimeout(munculinHiasan, 300);
+            setTimeout(animasiEadyFor, 2000);
+            setTimeout(animasiOurClick, 3300);
+            setTimeout(animasiTeksHitam, 5300);
+        });
+
+        // PINDAH KE ART.HTML
+        document.getElementById('letsButton').addEventListener('click', function() {
+            window.location.href = 'art.html';
+        });
+
+        // PREVENT ZOOM
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>

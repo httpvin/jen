@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Art U 🫵🏻</title>
+     <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 1366px;
+            height: 768px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: url('assets/images/background3.png') center/contain no-repeat;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1366px) {
+            .main-container {
+                width: 100vw;
+                height: calc(100vw * 768 / 1366);
+            }
+        }
+
+        /* ELEMEN HIASAN */
+        .elemen {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            image-rendering: pixelated;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        @keyframes popLembut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .elemen.muncul {
+            animation: popLembut 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* ===== POSISI ELEMEN - DESKTOP (ASLI) ===== */
+        /* B1 */
+        #b1 {
+            left: 49.6%;
+            top: 49.2%;
+            width: 1083.0px;
+        }
+
+        /* B2 */
+        #b2 {
+            left: 49.2%;
+            top: 49.9%;
+            width: 1083.0px;
+        }
+
+        /* 21 */
+        #b21 {
+            left: 50.3%;
+            top: 54.2%;
+            width: 1260.0px;
+        }
+
+        /* 22 */
+        #b22 {
+            left: 49.2%;
+            top: 53.1%;
+            width: 1083.0px;
+        }
+
+        /* KW01 */
+        #kw01 {
+            left: 48.5%;
+            top: 53.1%;
+            width: 1083.0px;
+        }
+
+        /* NEXT BIRU BUTTON */
+        #nextButton {
+            background: url('assets/images/nextbiru.png') no-repeat center;
+            background-size: contain;
+            width: 2000.0px;
+            height: auto;
+            aspect-ratio: 400 / 130;
+            border: none;
+            cursor: pointer;
+            image-rendering: pixelated;
+            position: absolute;
+            left: 50.5%;
+            top: 48.7%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            transition: transform 0.1s;
+        }
+
+        #nextButton:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        /* ===== MEDIA QUERY KHUSUS MOBILE ===== */
+        @media (max-width: 768px) {
+            /* B1 - MOBILE */
+            #b1 {
+                left: 49.8%;
+                top: 49.2%;
+                width: 435px;
+            }
+
+            /* B2 - MOBILE */
+            #b2 {
+                left: 49.1%;
+                top: 49.9%;
+                width: 442px;
+            }
+
+            /* 21 - MOBILE */
+            #b21 {
+                left: 50.3%;
+                top: 54.2%;
+                width: 542px;
+            }
+
+            /* 22 - MOBILE */
+            #b22 {
+                left: 63.7%;
+                top: 46.5%;
+                width: 542px;
+            }
+
+            /* KW01 - MOBILE */
+            #kw01 {
+                left: 47.2%;
+                top: 53.1%;
+                width: 435px;
+            }
+
+            /* NEXT BIRU BUTTON - MOBILE */
+            #nextButton {
+                left: 49.8%;
+                top: 45.3%;
+                width: 676px;
+            }
+        }
+
+        /* Media query untuk layar sangat kecil */
+        @media (max-width: 480px) {
+            /* B1 - MOBILE KECIL */
+            #b1 {
+                left: 49.8%;
+                top: 49.2%;
+                width: 435px;
+            }
+
+            /* B2 - MOBILE KECIL */
+            #b2 {
+                left: 49.1%;
+                top: 49.9%;
+                width: 442px;
+            }
+
+            /* 21 - MOBILE KECIL */
+            #b21 {
+                left: 50.3%;
+                top: 54.2%;
+                width: 542px;
+            }
+
+            /* 22 - MOBILE KECIL */
+            #b22 {
+                left: 63.7%;
+                top: 46.5%;
+                width: 542px;
+            }
+
+            /* KW01 - MOBILE KECIL */
+            #kw01 {
+                left: 47.2%;
+                top: 53.1%;
+                width: 435px;
+            }
+
+            /* NEXT BIRU BUTTON - MOBILE KECIL */
+            #nextButton {
+                left: 49.8%;
+                top: 45.3%;
+                width: 676px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- ELEMEN HIASAN -->
+        <img src="assets/images/b1.png" id="b1" class="elemen" alt="b1">
+        <img src="assets/images/b2.png" id="b2" class="elemen" alt="b2">
+        <img src="assets/images/21.png" id="b21" class="elemen" alt="21">
+        <img src="assets/images/22.png" id="b22" class="elemen" alt="22">
+        <img src="assets/images/kw01.png" id="kw01" class="elemen" alt="kw01">
+
+        <!-- NEXT BIRU BUTTON -->
+        <button id="nextButton"></button>
+    </div>
+
+    <script>
+        // AUDIO
+        let audio = null;
+
+        function initAudio() {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audio.state === 'suspended') {
+                audio.resume();
+            }
+        }
+
+        // FUNGSI MUNCULIN ELEMEN
+        async function munculinElemen() {
+            const elemens = [
+                document.getElementById('b1'),
+                document.getElementById('b2'),
+                document.getElementById('b21'),
+                document.getElementById('b22'),
+                document.getElementById('kw01')
+            ];
+
+            elemens.forEach(e => {
+                e.classList.remove('muncul');
+                e.style.opacity = '0';
+            });
+
+            for (let i = 0; i < elemens.length; i++) {
+                await new Promise(r => setTimeout(r, 300));
+                elemens[i].classList.add('muncul');
+                
+                if (audio && audio.state === 'running') {
+                    try {
+                        const osc = audio.createOscillator();
+                        const gain = audio.createGain();
+                        osc.connect(gain);
+                        gain.connect(audio.destination);
+                        osc.frequency.value = 500 + (i * 40);
+                        osc.type = 'sine';
+                        gain.gain.setValueAtTime(0.04, audio.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.1);
+                        osc.start();
+                        osc.stop(audio.currentTime + 0.1);
+                    } catch(e) {}
+                }
+            }
+        }
+
+        // NEXT BUTTON - KE ROBLOX.HTML
+        document.getElementById('nextButton').addEventListener('click', function() {
+            window.location.href = 'roblox.html';
+        });
+
+        // JALANKAN ANIMASI
+        window.addEventListener('load', function() {
+            initAudio();
+            setTimeout(munculinElemen, 400);
+        });
+
+        // PREVENT ZOOM
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
